@@ -1,6 +1,8 @@
 package com.jecrc.CRUDSpringDemo.controller;
-
-
+import com.jecrc.CRUDSpringDemo.dto.UpdateStudentRequestDto;
+import com.jecrc.CRUDSpringDemo.dto.UpdateStudentResponseDto;
+import com.jecrc.CRUDSpringDemo.dto.createStudentResponseDto;
+import com.jecrc.CRUDSpringDemo.dto.createStudentRequestDto;
 import com.jecrc.CRUDSpringDemo.entity.Student;
 import com.jecrc.CRUDSpringDemo.service.StudentService;
 import org.springframework.http.HttpStatus;
@@ -22,20 +24,21 @@ public class StudentController {
     @PostMapping("/create")
 //    public String createStudent(@RequestBody Student student)
 //    public Student createStudent(@RequestBody Student student)
-    public ResponseEntity<Student> createStudent(@RequestBody Student student)
+    public ResponseEntity<createStudentResponseDto> createStudent(@RequestBody createStudentRequestDto createStudentRequestDto)
     {
 //        System.out.println(student.getId());
 //        System.out.println(student.getEmail());
 //        System.out.println("Inside Student Controller");
 //        System.out.println("Exit from Student Controller");
-        Student createStudent =  studentService.createStudent(student);
+//        Student createStudent =  studentService.createStudent(student);
+        createStudentResponseDto response = studentService.createStudent(createStudentRequestDto);
 //        return "Student Created";
 //        return createStudent;
 //        return ResponseEntity.ok(createStudent);
 //        return ResponseEntity.status(201).body(createStudent);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(createStudent);
+                .body(response);
     }
 
     //    @GetMapping("get/1")
@@ -60,12 +63,25 @@ public class StudentController {
         return ResponseEntity.ok(studentList);
     }
 
-    //Update Student
+    //Old Update Student
+//    @PutMapping("/update/{id}")
+//    public ResponseEntity<Student> updateStudent(@PathVariable long id,
+//                                                 @RequestBody Student studentReq)
+//    {
+//        Student studentResp = studentService.updateStudent(id, studentReq);
+//        if (studentResp == null) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+//        }
+//        return ResponseEntity.ok(studentResp);
+//    }
+    //New Change
     @PutMapping("/update/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable long id,
-                                                 @RequestBody Student studentReq)
+    public ResponseEntity<createStudentResponseDto> updateStudent(@RequestParam Long id,
+                                                                  @RequestBody UpdateStudentResponseDto studentReq)
     {
-        Student studentResp = studentService.updateStudent(id, studentReq);
+//        Student studentResp = studentService.updateStudent(id, studentReq);
+        createStudentResponseDto studentResp = studentService.updateStudent(id, studentReq);
+
         if (studentResp == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
